@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a92820">
+<title>Christmas Raffle Form</title>
+<style>
+:root{color-scheme:dark;--cream:#fff5df;--gold:#ffd36a;--red:#a92820;--green:#155b43}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100svh;display:grid;place-items:center;padding:20px;color:var(--cream);overflow:hidden;background:radial-gradient(ellipse at 15% 15%,#e06b32 0,transparent 32%),radial-gradient(ellipse at 85% 85%,#17634a 0,transparent 38%),linear-gradient(135deg,#6e171b,#a92820 48%,#123f35)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:34px 34px}
+main{position:relative;width:min(760px,100%);text-align:center;padding:clamp(26px,6vw,58px);border:1px solid #ffffff38;border-radius:30px;background:#291714d9;box-shadow:0 25px 90px #0008;backdrop-filter:blur(12px)}
+.topline{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,8vw,5rem);line-height:1.02;margin:18px 0 12px;color:#fff1d1}
+p{font-size:clamp(1.1rem,3vw,1.45rem);line-height:1.5;margin:16px auto 28px;max-width:560px}
+.price{display:inline-block;color:#27150d;background:var(--gold);font-weight:800;border-radius:999px;padding:8px 18px;margin:6px 0 18px}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+button{border:0;border-radius:16px;min-width:min(220px,100%);padding:19px 28px;font-size:1.2rem;font-weight:800;cursor:pointer;touch-action:manipulation;transition:transform .15s,filter .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:4px solid white;outline-offset:4px}
+.yes{background:linear-gradient(135deg,#ffd978,#f0a92e);color:#29170b;box-shadow:0 7px 0 #9d641a}
+.no{background:#f5e9d8;color:#64201c;box-shadow:0 7px 0 #b9a28a}
+.note{font-size:.85rem;color:#f4d9c2;margin:28px 0 0}
+.hidden{display:none}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-20px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px)}}
+@media(max-width:520px){main{padding:30px 20px;border-radius:22px}.actions{flex-direction:column}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+  <a href="index.html" style="display:inline-block;margin-bottom:22px;color:#ffd36a;font-weight:700;text-decoration:none">← Dashboard</a>
+  <div class="topline">A little Christmas surprise</div>
+  <section id="screen">
+    <h1>Christmas Raffle</h1>
+    <div class="price">Just £1 per entry</div>
+    <p>Would you like to enter the raffle for £1?</p>
+    <div class="actions">
+      <button class="yes" id="yes">Yes, I'd like to enter</button>
+      <button class="no" id="no">No, thank you</button>
+    </div>
+    <div class="note">Please ask the organiser to pay after confirming.</div>
+  </section>
+</main>
+<script>
+const screen=document.getElementById('screen');
+const questions=[
+  'Are you sure?',
+  'Are you really sure?',
+  'Are you really, really sure?',
+  'Are you absolutely, positively sure?',
+  'Would you like to reconsider and join the Christmas raffle?'
+];
+let step=0;
+function show(title,message,buttons){
+  screen.innerHTML='<h1>'+title+'</h1><p>'+message+'</p><div class="actions">'+buttons+'</div>';
+}
+function home(){
+  step=0;
+  screen.innerHTML='<h1>Christmas Raffle</h1><div class="price">Just £1 per entry</div><p>Would you like to enter the raffle for £1?</p><div class="actions"><button class="yes" id="yes">Yes, I\'d like to enter</button><button class="no" id="no">No, thank you</button></div><div class="note">Please ask the organiser to pay after confirming.</div>';
+  document.getElementById('yes').addEventListener('click',accepted);
+  document.getElementById('no').addEventListener('click',decline);
+}
+function accepted(){
+  show('Brilliant!','You have chosen to enter the Christmas raffle. Please speak to the organiser to pay your £1 entry fee. Your entry is not paid or recorded by this kiosk.', '<button class="yes" id="restart">Finish</button>');
+  document.getElementById('restart').addEventListener('click',home);
+}
+function decline(){
+  step=0;
+  askAgain();
+}
+function askAgain(){
+  const q=questions[Math.min(step,questions.length-1)];
+  show('One more question…',q,'<button class="yes" id="continue">Yes</button><button class="no" id="stop">No</button>');
+  document.getElementById('continue').addEventListener('click',()=>{
+    step++;
+    if(step>=questions.length){
+      show('No problem!','Thanks for letting us know. Have a lovely Christmas!','<button class="yes" id="restart">Back to start</button>');
+      document.getElementById('restart').addEventListener('click',home);
+    }else askAgain();
+  });
+  document.getElementById('stop').addEventListener('click',home);
+}
+home();
+const snow=document.querySelector('.snow');
+for(let i=0;i<34;i++){const flake=document.createElement('i');flake.style.left=Math.random()*100+'%';flake.style.animationDuration=(7+Math.random()*10)+'s';flake.style.animationDelay=(-Math.random()*15)+'s';flake.style.opacity=(.3+Math.random()*.7);snow.appendChild(flake)}
+</script>
+</body>
+</html>
