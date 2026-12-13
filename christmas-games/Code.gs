@@ -3,7 +3,7 @@
  *
  * 1. Paste this entire file into Code.gs in the Apps Script project.
  * 2. Run setup() once and approve permissions.
- * 3. Run setAdminPin() once and choose an organiser PIN.
+ * 3. In Project Settings > Script Properties, add GAMES_ADMIN_PIN with a private PIN.
  * 4. Deploy > Manage deployments > Edit > New version > Deploy.
  *
  * The GitHub Pages frontend uses JSONP requests to this web app.
@@ -127,7 +127,7 @@ function readGames_() {
 
 function requireAdmin_(pin) {
   const saved = PropertiesService.getScriptProperties().getProperty(ADMIN_PIN_PROPERTY);
-  if (!saved) throw new Error('Organiser PIN has not been set. Run setAdminPin() in Apps Script.');
+  if (!saved) throw new Error('Organiser PIN has not been set. Add GAMES_ADMIN_PIN in Project Settings > Script Properties.');
   if (!pin || String(pin) !== saved) throw new Error('Incorrect organiser PIN.');
 }
 
