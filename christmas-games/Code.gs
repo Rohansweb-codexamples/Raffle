@@ -62,7 +62,8 @@ function doGet(e) {
   const callback = p.callback || '';
 
   try {
-    const action = p.action || 'getGames';
+    // Accept both the current `action` parameter and older `command` / `cmd` clients.
+    const action = String(p.action || p.command || p.cmd || 'getGames').trim();
     let result;
 
     requireAdmin_(p.pin);
@@ -80,7 +81,7 @@ function doGet(e) {
     } else if (action === 'deleteGame') {
       result = deleteGame_(p.gameId);
     } else {
-      throw new Error('Unknown action.');
+      throw new Error('Unknown command: ' + action + '. Supported commands: getGames, addGame, updateStatus, getResults, saveResult, deleteGame.');
     }
 
     return jsonp_(result, callback);
