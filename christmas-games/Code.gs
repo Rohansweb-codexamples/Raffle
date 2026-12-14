@@ -1,6 +1,8 @@
 const DB_PROPERTY = 'GAMES_DATABASE_ID';
 const ADMIN_PIN = '123';
 const SHEET_NAME = 'Games';
+const RESULTS_SHEET_NAME = 'Results';
+const RESULTS_HEADERS = ['Result ID','Game ID','Game Name','Winner / Team','Score / Outcome','Notes','Date Created'];
 const HEADERS = ['Game ID','Game Name','Added By','Description','Instructions','Number of Players','Equipment Needed','Duration (minutes)','Status','Date Created'];
 
 const GAME_STATUSES = ['Planned','Ready','Playing','Completed'];
@@ -71,6 +73,10 @@ function doGet(e) {
       result = addGame_(p);
     } else if (action === 'updateStatus') {
       result = updateStatus_(p.gameId, p.status);
+    } else if (action === 'getResults') {
+      result = { ok: true, results: readResults_(p.gameId) };
+    } else if (action === 'saveResult') {
+      result = saveResult_(p);
     } else if (action === 'deleteGame') {
       result = deleteGame_(p.gameId);
     } else {
@@ -177,4 +183,42 @@ function deleteGame_(gameId) {
   }
 
   throw new Error('Game not found.');
+}
+
+
+function getResultsSheet_() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty(DB_PROPERTY));
+  let sheet = ss.getSheetByName(RESULTS_SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(RESULTS_SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(RESULTS_HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, RESULTS_HEADERS.length).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function saveResult_(p) {
+  const gameId = String(p.gameId || '').trim();
+  const winner = String(p.winner || '').trim().slice(0, 100);
+  const score = String(p.score || '').trim().slice(0, 100);
+  const notes = String(p.notes || '').trim().slice(0, 1000);
+  if (!gameId) throw new Error('Choose a game first.');
+  if (!winner && !score && !notes) throw new Error('Enter a winner, score or notes before saving.');
+  const games = readGames_();
+  const game = games.find(item => item.id === gameId);
+  if (!game) throw new Error('Game not found.');
+  getResultsSheet_().appendRow([Utilities.getUuid(), gameId, game.name, winner, score, notes, new Date()]);
+  return { ok: true };
+}
+
+function readResults_(gameId) {
+  const sheet = getResultsSheet_();
+  const values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  return values.slice(1).filter(row => String(row[1]) === String(gameId)).map(row => ({
+    id: String(row[0]), gameId: String(row[1]), gameName: String(row[2] || ''),
+    winner: String(row[3] || ''), score: String(row[4] || ''), notes: String(row[5] || ''),
+    created: row[6] instanceof Date ? row[6].toISOString() : String(row[6] || '')
+  })).reverse();
 }
