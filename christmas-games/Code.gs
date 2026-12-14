@@ -3,13 +3,13 @@
  *
  * 1. Paste this entire file into Code.gs in the Apps Script project.
  * 2. Run setup() once and approve permissions.
- * 3. In Project Settings > Script Properties, add GAMES_ADMIN_PIN with a private PIN.
+ * 3. The organiser dashboard PIN is 123.
  * 4. Deploy > Manage deployments > Edit > New version > Deploy.
  *
  * The GitHub Pages frontend uses JSONP requests to this web app.
  */
 const DB_PROPERTY = 'GAMES_DATABASE_ID';
-const ADMIN_PIN_PROPERTY = 'GAMES_ADMIN_PIN';
+const ADMIN_PIN = '123';
 const SHEET_NAME = 'Games';
 const HEADERS = ['Game ID','Game Name','Created By','Description','Instructions','Number of Players','Equipment Needed','Duration (minutes)','Status','Date Created'];
 
@@ -40,15 +40,6 @@ function setup() {
   return sheet.getParent().getUrl();
 }
 
-function setAdminPin() {
-  const ui = SpreadsheetApp.getUi();
-  const result = ui.prompt('Set organiser PIN', 'Choose a private PIN for approving and deleting games.', ui.ButtonSet.OK_CANCEL);
-  if (result.getSelectedButton() !== ui.Button.OK) return;
-  const pin = result.getResponseText().trim();
-  if (pin.length < 6) throw new Error('Use a PIN or passphrase with at least 6 characters.');
-  PropertiesService.getScriptProperties().setProperty(ADMIN_PIN_PROPERTY, pin);
-  ui.alert('Organiser PIN saved in Script Properties.');
-}
 
 function jsonp_(data, callback) {
   const safeCallback = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(callback || '') ? callback : '';
@@ -126,9 +117,7 @@ function readGames_() {
 }
 
 function requireAdmin_(pin) {
-  const saved = PropertiesService.getScriptProperties().getProperty(ADMIN_PIN_PROPERTY);
-  if (!saved) throw new Error('Organiser PIN has not been set. Add GAMES_ADMIN_PIN in Project Settings > Script Properties.');
-  if (!pin || String(pin) !== saved) throw new Error('Incorrect organiser PIN.');
+  if (String(pin || '') !== ADMIN_PIN) throw new Error('Incorrect organiser PIN.');
 }
 
 function updateStatus_(gameId, status) {
