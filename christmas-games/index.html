@@ -3,58 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b83a25">
-<title>Christmas Day Games</title>
+<meta name="theme-color" content="#17251f">
+<title>Christmas Games Tracker</title>
 <style>
-:root{--cream:#fff4df;--gold:#ffd078;--orange:#f28a38;--red:#9e2926;--green:#174f3c;--ink:#241a16}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 8% 5%,#f7a34b 0,transparent 30%),radial-gradient(ellipse at 92% 90%,#276c4e 0,transparent 34%),linear-gradient(135deg,#5b171b,#a72d25 52%,#123b31);padding:clamp(16px,4vw,42px)}
-.wrap{max-width:1080px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}.tag{border:1px solid #ffffff44;border-radius:30px;padding:9px 14px;background:#ffffff12;font-size:.85rem}
-h1{font:700 clamp(2.5rem,7vw,5rem)/.98 Georgia,serif;margin:28px 0 12px;color:#fff1d4}.intro{max-width:680px;color:#ffe5ce;font-size:1.08rem;line-height:1.6;margin:0 0 26px}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.tab,.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer}.tab{background:#ffffff18;color:var(--cream);border:1px solid #ffffff35}.tab.active{background:var(--gold);color:var(--ink)}.panel{background:#251714e8;border:1px solid #ffffff32;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 50px #0004}.panel h2{font:700 1.8rem Georgia,serif;margin:0 0 8px}.muted{color:#e6cbbb;line-height:1.5}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:.88rem;font-weight:700;color:#ffdc9a}input,textarea,select{width:100%;border:1px solid #ffffff3b;border-radius:12px;background:#fff8ed;color:#291a14;padding:14px;font:inherit;outline:none}textarea{min-height:92px;resize:vertical}.btn{background:linear-gradient(135deg,#ffdc88,#ef9d35);color:#2c1b12;box-shadow:0 5px 0 #8d4d20}.btn.secondary{background:#ffffff18;color:var(--cream);box-shadow:none;border:1px solid #ffffff3a}.btn.danger{background:#8e2825;color:white;box-shadow:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{margin-top:16px;padding:13px 15px;border-radius:12px;background:#ffffff12;color:#ffebcc;line-height:1.45}.notice.error{background:#8c262655}.list{display:grid;gap:12px;margin-top:18px}.game{padding:17px;border:1px solid #ffffff2d;border-radius:16px;background:#ffffff0b}.gamehead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.game h3{margin:0 0 7px;font-size:1.18rem}.status{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:800}.details{color:#e9d4c4;line-height:1.5;font-size:.93rem;margin-top:8px}.gamebuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.gamebuttons button{padding:9px 12px;font-size:.86rem}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#ffffff12;border-radius:14px;padding:14px}.stat strong{display:block;font-size:1.7rem;margin-top:5px}.footer{margin:20px 0 4px;color:#f0d5c1;font-size:.82rem;line-height:1.5}
-@media(max-width:650px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start}}
+:root{color-scheme:dark;--bg:#101914;--panel:#1a2921;--panel2:#22352a;--line:#ffffff18;--cream:#fff4df;--muted:#b9c8bb;--gold:#ffd078;--orange:#f28a38;--green:#9ad5a5;--red:#e58b7d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 0%,#8b4825 0,transparent 28%),radial-gradient(ellipse at 95% 100%,#1e6247 0,transparent 34%),linear-gradient(135deg,#101914,#1b2920 55%,#10241b);color:var(--cream);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(430px,100%);padding:30px;background:#18251eeF;border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 70px #0007}.eyebrow{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.login h1{font:700 2.7rem Georgia,serif;margin:15px 0 8px}.muted{color:var(--muted);line-height:1.5}.field{display:grid;gap:7px;margin-top:15px}.field label{font-size:.85rem;color:var(--gold);font-weight:700}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #ffffff2b;border-radius:12px;background:#fdf5e9;color:#261d16;outline:none}textarea{min-height:92px;resize:vertical}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:linear-gradient(135deg,#ffdc88,#ef9d35);color:#2c1b12}.btn.secondary{background:#ffffff13;color:var(--cream);border:1px solid var(--line)}.btn.danger{background:#7f3029;color:white}.btn:disabled{opacity:.5;cursor:wait}.login .btn{width:100%;margin-top:18px}.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:#ffffff12;color:#ffe8c5;line-height:1.45}.notice.error{background:#842e2e55}
+.app{min-height:100vh;display:grid;grid-template-columns:310px minmax(0,1fr);max-width:1500px;margin:auto}.sidebar{min-height:100vh;background:#101a15d9;border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column}.brand{font-size:.75rem;letter-spacing:.18em;color:var(--gold);font-weight:800;text-transform:uppercase}.side-title{font:700 1.8rem Georgia,serif;margin:13px 0 5px}.side-sub{font-size:.86rem;color:var(--muted);line-height:1.4}.side-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin:20px 0 15px}.game-list{display:grid;gap:7px;overflow:auto;max-height:calc(100vh - 260px);padding-right:3px}.game-link{display:block;text-align:left;width:100%;padding:13px 12px;border:1px solid transparent;border-radius:13px;background:#ffffff08;color:var(--cream)}.game-link.active{background:#f2b65a20;border-color:#f2b65a66}.game-link strong{display:block;font-size:.95rem;margin-bottom:6px}.game-link span{font-size:.75rem;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px}.dot.Ready{background:#9ad5a5}.dot.Playing{background:#f28a38}.dot.Completed{background:#8bb9ed}.side-bottom{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}.main{padding:clamp(20px,4vw,48px);min-width:0}.main-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.main h1{font:700 clamp(2rem,5vw,3.6rem)/1.05 Georgia,serif;margin:25px 0 8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.stat{padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:#ffffff0b}.stat span{font-size:.78rem;color:var(--muted)}.stat strong{display:block;font-size:1.8rem;margin-top:5px}.content-card{background:#18251eeF;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 55px #0003}.empty{min-height:300px;display:grid;place-items:center;text-align:center}.empty h2{font:700 2rem Georgia,serif;margin:0 0 8px}.detail-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;flex-wrap:wrap}.detail-head h2{font:700 clamp(1.8rem,4vw,2.7rem) Georgia,serif;margin:0 0 7px}.status-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff26;border-radius:30px;padding:8px 12px;color:var(--gold);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.detail{padding:15px;border-radius:14px;background:#ffffff09}.detail label{display:block;color:var(--gold);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}.detail p{margin:0;color:#f2e4d2;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.tracking{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:end;gap:12px;flex-wrap:wrap}.tracking .field{min-width:220px;flex:1;margin:0}.form-card{margin-top:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.footer-note{font-size:.8rem;color:var(--muted);margin-top:24px}
+@media(max-width:780px){.app{grid-template-columns:1fr}.sidebar{min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:18px}.game-list{display:flex;max-height:none;overflow-x:auto;padding-bottom:5px}.game-link{min-width:175px}.side-bottom{display:none}.main{padding:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.detail-grid,.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.main-top .btn{flex:1}.stats{gap:8px}.stat{padding:12px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><div class="brand">Rohan's Web · Family Christmas</div><div class="tag">Christmas Day · Games planner</div></header>
-<main>
-<h1>Christmas Day Games</h1>
-<p class="intro">Suggest games for everyone to play together on Christmas Day. Add your idea, explain how it works, and the organiser can approve the games for the family list.</p>
-<nav class="tabs" aria-label="Pages"><button class="tab active" data-tab="suggest">Suggest a game</button><button class="tab" data-tab="games">Family game list</button><button class="tab" data-tab="organiser">Organiser</button></nav>
-<section id="suggest" class="panel">
-<h2>Suggest a game</h2><p class="muted">Tell us what to play. Your suggestion will be sent for approval.</p>
-<form id="gameForm" class="formgrid">
-<div class="field"><label for="gameName">Game name *</label><input id="gameName" name="gameName" maxlength="100" required placeholder="e.g. Christmas charades"></div>
-<div class="field"><label for="createdBy">Your name *</label><input id="createdBy" name="createdBy" maxlength="60" required placeholder="Who is suggesting it?"></div>
-<div class="field full"><label for="description">What is the game? *</label><textarea id="description" name="description" maxlength="1000" required placeholder="A short description of the game"></textarea></div>
-<div class="field full"><label for="instructions">How do you play?</label><textarea id="instructions" name="instructions" maxlength="2000" placeholder="Explain the rules or steps"></textarea></div>
-<div class="field"><label for="players">Number of players</label><input id="players" name="players" maxlength="40" placeholder="e.g. 3–8 or everyone"></div>
-<div class="field"><label for="duration">Duration (minutes)</label><input id="duration" name="duration" type="number" min="1" max="600" placeholder="e.g. 15"></div>
-<div class="field full"><label for="equipment">Equipment needed</label><input id="equipment" name="equipment" maxlength="300" placeholder="e.g. paper, pens and a timer"></div>
-<div class="field full"><button class="btn" id="submitBtn" type="submit">Send game suggestion</button></div>
-</form><div id="formMessage" class="notice hidden" role="status"></div>
+<section id="loginView" class="login">
+  <div class="login-card">
+    <div class="eyebrow">Rohan's Web · Family Christmas</div>
+    <h1>Games tracker</h1>
+    <p class="muted">Sign in to manage the Christmas Day games. Add games, choose what is happening and track what has been played.</p>
+    <div class="field"><label for="pinInput">Organiser PIN</label><input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="current-password"></div>
+    <button class="btn" id="loginButton">Open games dashboard</button>
+    <div id="loginMessage" class="notice hidden" role="status"></div>
+  </div>
 </section>
-<section id="games" class="panel hidden"><h2>Approved family games</h2><p class="muted">These are the games ready for Christmas Day.</p><div id="approvedList" class="list"><p class="muted">Loading games…</p></div></section>
-<section id="organiser" class="panel hidden"><h2>Organiser dashboard</h2><p class="muted">Enter the organiser PIN to review suggestions, approve games or remove entries.</p><div class="field" style="max-width:420px;margin-top:18px"><label for="adminPin">Organiser PIN</label><input id="adminPin" type="password" autocomplete="current-password" placeholder="Enter organiser PIN"></div><div class="actions"><button class="btn" id="loginBtn">Unlock dashboard</button><button class="btn secondary" id="refreshBtn">Refresh</button><button class="btn secondary hidden" id="logoutBtn">Lock dashboard</button></div><div id="adminMessage" class="notice hidden" role="status"></div><div id="stats" class="stats hidden"></div><div id="adminList" class="list"></div></section>
-</main>
-<p class="footer">Suggestions are stored in the family games spreadsheet. Only approved games appear in the family list.</p>
+
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">Rohan's Web · Christmas</div>
+    <div class="side-title">Games tracker</div>
+    <div class="side-sub">Your Christmas Day game running order.</div>
+    <div class="side-actions">
+      <button class="btn" id="addGameButton">＋ Add game</button>
+      <button class="btn secondary" id="reloadButton" title="Refresh">↻</button>
+    </div>
+    <div id="gameList" class="game-list"></div>
+    <div class="side-bottom">
+      <button class="btn secondary" id="lockButton" style="width:100%">Lock dashboard</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-top">
+      <div><div class="eyebrow">Christmas Day · Live plan</div><div class="muted" id="todayLabel">Manage the games and track progress.</div></div>
+      <button class="btn secondary" id="mobileLockButton">Lock</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <section id="detailView" class="content-card empty">
+      <div><h2>Your games, all in one place</h2><p class="muted">Add your first game to start building the Christmas Day plan.</p><button class="btn" id="emptyAddButton">Add the first game</button></div>
+    </section>
+    <section id="formView" class="content-card form-card hidden">
+      <div class="eyebrow">Game setup</div><h2 style="font:700 2rem Georgia,serif;margin:10px 0 5px">Add a game</h2>
+      <p class="muted">Only the organiser can add games to this list.</p>
+      <form id="addForm">
+        <div class="form-grid">
+          <div class="field"><label for="gameName">Game name *</label><input id="gameName" maxlength="100" required placeholder="e.g. Christmas quiz"></div>
+          <div class="field"><label for="addedBy">Added by</label><input id="addedBy" maxlength="60" placeholder="Organiser"></div>
+          <div class="field wide"><label for="description">Description</label><textarea id="description" maxlength="1000" placeholder="What is this game?"></textarea></div>
+          <div class="field wide"><label for="instructions">How to play</label><textarea id="instructions" maxlength="2000" placeholder="Rules and instructions"></textarea></div>
+          <div class="field"><label for="players">Players</label><input id="players" maxlength="40" placeholder="e.g. Everyone"></div>
+          <div class="field"><label for="duration">Duration (minutes)</label><input id="duration" type="number" min="1" max="600" placeholder="e.g. 20"></div>
+          <div class="field wide"><label for="equipment">Equipment needed</label><input id="equipment" maxlength="300" placeholder="e.g. Paper, pens and a timer"></div>
+        </div>
+        <div class="form-actions"><button class="btn" id="saveGameButton" type="submit">Add to games list</button><button class="btn secondary" type="button" id="cancelAddButton">Cancel</button></div>
+        <div id="formMessage" class="notice hidden" role="status"></div>
+      </form>
+    </section>
+    <p class="footer-note">Changes are saved to the Christmas Day Games spreadsheet.</p>
+  </main>
 </div>
+
 <script>
-const API='https://script.google.com/macros/s/AKfycbzPQq9NebPnMQPJ0WN9aV1w1syjiFOrlhWbs_O1ghrScMkDJVriJ9MqVLewhkKNkHBm/exec';
-let pin='',adminUnlocked=false;
-const $=id=>document.getElementById(id);
-function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','error');if(error)el.classList.add('error')}
-function callApi(params){return new Promise((resolve,reject)=>{const callback='rwcb_'+Date.now()+'_'+Math.random().toString(36).slice(2);const script=document.createElement('script');const timer=setTimeout(()=>{cleanup();reject(new Error('The server did not respond. Check the Apps Script deployment.'))},15000);function cleanup(){clearTimeout(timer);delete window[callback];script.remove()}window[callback]=data=>{cleanup();if(data&&data.ok)resolve(data);else reject(new Error(data&&data.error||'The request could not be completed.'))};script.onerror=()=>{cleanup();reject(new Error('Could not reach the Apps Script backend.'))};const query=new URLSearchParams({...params,callback});script.src=API+'?'+query.toString();document.head.appendChild(script)})}
-function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['suggest','games','organiser'].forEach(id=>$(id).classList.toggle('hidden',id!==name));if(name==='games')loadApproved();if(name==='organiser'&&adminUnlocked)loadAdmin()}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function gameCard(g,admin=false){const details=[g.description,g.instructions?'How to play: '+g.instructions:'',g.players?'Players: '+g.players:'',g.equipment?'Equipment: '+g.equipment:'',g.duration?'Duration: '+g.duration+' minutes':'',g.createdBy?'Suggested by '+g.createdBy:''].filter(Boolean).map(safe).join('<br>');let buttons='';if(admin){buttons='<div class="gamebuttons">'+(g.status!=='Approved'?'<button class="btn" data-action="approve" data-id="'+safe(g.id)+'">Approve</button>':'<button class="btn secondary" data-action="pending" data-id="'+safe(g.id)+'">Move to pending</button>')+(g.status!=='Rejected'?'<button class="btn secondary" data-action="reject" data-id="'+safe(g.id)+'">Reject</button>':'')+'<button class="btn danger" data-action="delete" data-id="'+safe(g.id)+'">Delete</button></div>'}return '<article class="game"><div class="gamehead"><h3>'+safe(g.name)+'</h3><span class="status">'+safe(g.status||'Approved')+'</span></div><div class="details">'+details+'</div>'+buttons+'</article>'}
-async function loadApproved(){const box=$('approvedList');box.innerHTML='<p class="muted">Loading games…</p>';try{const r=await callApi({action:'getApprovedGames'});box.innerHTML=r.games.length?r.games.map(g=>gameCard(g)).join(''):'<p class="muted">No games have been approved yet. Be the first to suggest one!</p>'}catch(e){box.textContent=e.message}}
-$('gameForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('submitBtn');b.disabled=true;b.textContent='Sending…';const f=new FormData(e.currentTarget);const payload={action:'submitGame',name:f.get('gameName'),createdBy:f.get('createdBy'),description:f.get('description'),instructions:f.get('instructions'),players:f.get('players'),equipment:f.get('equipment'),duration:f.get('duration')};try{await callApi(payload);e.currentTarget.reset();message('formMessage','Your game suggestion has been sent. Thank you!')}catch(err){message('formMessage',err.message,true)}finally{b.disabled=false;b.textContent='Send game suggestion'}});
-async function loadAdmin(){if(!adminUnlocked)return;const list=$('adminList');list.innerHTML='<p class="muted">Loading suggestions…</p>';try{const r=await callApi({action:'getGames',pin});$('stats').classList.remove('hidden');$('stats').innerHTML='<div class="stat">Total<strong>'+r.games.length+'</strong></div><div class="stat">Pending<strong>'+r.games.filter(g=>g.status==='Pending').length+'</strong></div><div class="stat">Approved<strong>'+r.games.filter(g=>g.status==='Approved').length+'</strong></div>';list.innerHTML=r.games.length?r.games.map(g=>gameCard(g,true)).join(''):'<p class="muted">No suggestions yet.</p>'}catch(e){message('adminMessage',e.message,true);if(/PIN|author/i.test(e.message)){adminUnlocked=false;$('logoutBtn').classList.add('hidden')}}}
-$('loginBtn').addEventListener('click',async()=>{pin=$('adminPin').value.trim();if(!pin){message('adminMessage','Enter the organiser PIN first.',true);return}try{await callApi({action:'getGames',pin});adminUnlocked=true;$('logoutBtn').classList.remove('hidden');message('adminMessage','Dashboard unlocked.');loadAdmin()}catch(e){adminUnlocked=false;message('adminMessage',e.message,true)}});
-$('refreshBtn').addEventListener('click',loadAdmin);$('logoutBtn').addEventListener('click',()=>{pin='';adminUnlocked=false;$('adminPin').value='';$('adminList').innerHTML='';$('stats').classList.add('hidden');$('logoutBtn').classList.add('hidden');message('adminMessage','Dashboard locked.')});
-$('adminList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;const status={approve:'Approved',pending:'Pending',reject:'Rejected'}[action];b.disabled=true;try{if(action==='delete'){if(!confirm('Delete this suggestion permanently?'))return;await callApi({action:'deleteGame',pin,gameId:b.dataset.id})}else await callApi({action:'updateStatus',pin,gameId:b.dataset.id,status});message('adminMessage','Game updated.');await loadAdmin()}catch(err){message('adminMessage',err.message,true)}finally{b.disabled=false}});
+const API = 'https://script.google.com/macros/s/AKfycbwRNkV9gYyVfB7iWmkQoA_piqCUDOHTZSmut7M4xvuUMzPRdARAIXf21HgSndgB3IA/exec';
+const $ = id => document.getElementById(id);
+let pin = '';
+let games = [];
+let selectedId = '';
+
+function showMessage(id, text, error) {
+  const el = $(id);
+  el.textContent = text;
+  el.classList.remove('hidden', 'error');
+  if (error) el.classList.add('error');
+}
+
+function api(params) {
+  return new Promise((resolve, reject) => {
+    const callback = 'rwgame_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('The server did not respond. Check the Apps Script deployment.'));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[callback];
+      script.remove();
+    }
+
+    window[callback] = data => {
+      cleanup();
+      if (data && data.ok) resolve(data);
+      else reject(new Error(data && data.error ? data.error : 'The request failed.'));
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Could not connect to the Apps Script backend.'));
+    };
+
+    const query = new URLSearchParams({ ...params, pin, callback });
+    script.src = API + '?' + query.toString();
+    document.head.appendChild(script);
+  });
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+function openDashboard() {
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('todayLabel').textContent = 'Add games, set their status and keep track of the day.';
+}
+
+async function login() {
+  pin = $('pinInput').value.trim();
+  if (!pin) {
+    showMessage('loginMessage', 'Enter the organiser PIN.', true);
+    return;
+  }
+  $('loginButton').disabled = true;
+  try {
+    await refreshGames();
+    openDashboard();
+  } catch (error) {
+    pin = '';
+    showMessage('loginMessage', error.message, true);
+  } finally {
+    $('loginButton').disabled = false;
+  }
+}
+
+async function refreshGames() {
+  const result = await api({ action: 'getGames' });
+  games = result.games || [];
+  if (!games.some(game => game.id === selectedId)) {
+    selectedId = games.length ? games[0].id : '';
+  }
+  render();
+}
+
+function render() {
+  const counts = {
+    total: games.length,
+    planned: games.filter(g => g.status === 'Planned').length,
+    ready: games.filter(g => g.status === 'Ready').length,
+    playing: games.filter(g => g.status === 'Playing').length,
+    completed: games.filter(g => g.status === 'Completed').length
+  };
+
+  $('stats').innerHTML = [
+    ['Total games', counts.total],
+    ['Planned', counts.planned],
+    ['Ready', counts.ready],
+    ['Completed', counts.completed]
+  ].map(item => '<div class="stat"><span>' + item[0] + '</span><strong>' + item[1] + '</strong></div>').join('');
+
+  $('gameList').innerHTML = games.length ? games.map(game =>
+    '<button class="game-link ' + (game.id === selectedId ? 'active' : '') + '" data-id="' + escapeHtml(game.id) + '">' +
+      '<strong>' + escapeHtml(game.name) + '</strong>' +
+      '<span><i class="dot ' + escapeHtml(game.status) + '"></i>' + escapeHtml(game.status) + '</span>' +
+    '</button>'
+  ).join('') : '<p class="muted">No games added yet. Use Add game to build your list.</p>';
+
+  const selected = games.find(game => game.id === selectedId);
+  if (selected) renderDetails(selected);
+  else {
+    $('detailView').classList.add('empty');
+    $('detailView').innerHTML = '<div><h2>Your games, all in one place</h2><p class="muted">Add your first game to start building the Christmas Day plan.</p><button class="btn" id="emptyAddButton">Add the first game</button></div>';
+    $('emptyAddButton').addEventListener('click', showAddForm);
+  }
+}
+
+function renderDetails(game) {
+  $('formView').classList.add('hidden');
+  $('detailView').classList.remove('empty');
+  $('detailView').innerHTML =
+    '<div class="detail-head"><div><div class="eyebrow">Game details</div><h2>' + escapeHtml(game.name) + '</h2><p class="muted">Added by ' + escapeHtml(game.addedBy || 'Organiser') + '</p></div>' +
+    '<span class="status-pill"><i class="dot ' + escapeHtml(game.status) + '"></i>' + escapeHtml(game.status) + '</span></div>' +
+    '<div class="detail-grid">' +
+      detailBlock('Description', game.description || 'No description added.') +
+      detailBlock('How to play', game.instructions || 'No instructions added.') +
+      detailBlock('Players', game.players || 'Not specified') +
+      detailBlock('Duration', game.duration ? game.duration + ' minutes' : 'Not specified') +
+      detailBlock('Equipment', game.equipment || 'No equipment listed') +
+      detailBlock('Added', game.created ? new Date(game.created).toLocaleString() : 'Date not available') +
+    '</div>' +
+    '<div class="tracking"><div class="field"><label for="statusSelect">Track game progress</label><select id="statusSelect">' +
+      ['Planned', 'Ready', 'Playing', 'Completed'].map(status => '<option ' + (game.status === status ? 'selected' : '') + '>' + status + '</option>').join('') +
+    '</select></div><button class="btn" id="saveStatusButton">Save status</button><button class="btn danger" id="deleteGameButton">Delete game</button></div>' +
+    '<div id="detailMessage" class="notice hidden" role="status"></div>';
+
+  $('saveStatusButton').addEventListener('click', async () => {
+    const button = $('saveStatusButton');
+    button.disabled = true;
+    try {
+      await api({ action: 'updateStatus', gameId: game.id, status: $('statusSelect').value });
+      await refreshGames();
+    } catch (error) {
+      showMessage('detailMessage', error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $('deleteGameButton').addEventListener('click', async () => {
+    const button = $('deleteGameButton');
+    button.disabled = true;
+    try {
+      await api({ action: 'deleteGame', gameId: game.id });
+      selectedId = '';
+      await refreshGames();
+    } catch (error) {
+      showMessage('detailMessage', error.message, true);
+      button.disabled = false;
+    }
+  });
+}
+
+function detailBlock(label, value) {
+  return '<div class="detail"><label>' + label + '</label><p>' + escapeHtml(value) + '</p></div>';
+}
+
+function showAddForm() {
+  $('detailView').classList.add('hidden');
+  $('formView').classList.remove('hidden');
+  $('gameName').focus();
+}
+
+function hideAddForm() {
+  $('formView').classList.add('hidden');
+  $('detailView').classList.remove('hidden');
+}
+
+async function addGame(event) {
+  event.preventDefault();
+  const button = $('saveGameButton');
+  button.disabled = true;
+  const payload = {
+    action: 'addGame',
+    name: $('gameName').value.trim(),
+    addedBy: $('addedBy').value.trim() || 'Organiser',
+    description: $('description').value.trim(),
+    instructions: $('instructions').value.trim(),
+    players: $('players').value.trim(),
+    duration: $('duration').value.trim(),
+    equipment: $('equipment').value.trim()
+  };
+
+  try {
+    const result = await api(payload);
+    $('addForm').reset();
+    await refreshGames();
+    selectedId = result.id;
+    render();
+    hideAddForm();
+  } catch (error) {
+    showMessage('formMessage', error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function lockDashboard() {
+  pin = '';
+  games = [];
+  selectedId = '';
+  $('pinInput').value = '';
+  $('appView').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+  $('loginMessage').classList.add('hidden');
+}
+
+$('loginButton').addEventListener('click', login);
+$('pinInput').addEventListener('keydown', event => { if (event.key === 'Enter') login(); });
+$('addGameButton').addEventListener('click', showAddForm);
+$('emptyAddButton')?.addEventListener('click', showAddForm);
+$('reloadButton').addEventListener('click', async () => {
+  try { await refreshGames(); } catch (error) { alert(error.message); }
+});
+$('lockButton').addEventListener('click', lockDashboard);
+$('mobileLockButton').addEventListener('click', lockDashboard);
+$('cancelAddButton').addEventListener('click', hideAddForm);
+$('addForm').addEventListener('submit', addGame);
+$('gameList').addEventListener('click', event => {
+  const button = event.target.closest('[data-id]');
+  if (!button) return;
+  selectedId = button.dataset.id;
+  render();
+});
 </script>
 </body>
 </html>
